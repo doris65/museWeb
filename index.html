@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="怡起學AI｜林青老師的 AI 教學工具箱：AI 工具應用、職場 AI＋Excel、生成式 AI＋網頁、資料庫管理、數據探勘分析與資訊安全課程。">
+<meta name="description" content="怡起學AI｜林青老師的 AI 教學工具箱：AI 工具應用、Canva 與 Gamma 教學、職場 AI＋Excel、生成式 AI＋網頁、資料庫管理、數據探勘分析與資訊安全課程。">
 <link rel="icon" href="data:,">
 <title>怡起學AI｜林青老師 AI 教學工具箱</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,15 +41,15 @@ a{color:var(--teal-dark)}
 /* ---------- sidebar (mirrors the reference toolbox) ---------- */
 .sidebar{position:sticky;top:18px;height:calc(100dvh - 36px);display:flex;flex-direction:column;
   background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px 16px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
-.brand{display:flex;gap:12px;align-items:center;padding:2px 8px 18px;border-bottom:1px dashed var(--line)}
+.brand{display:flex;gap:12px;align-items:center;padding:2px 8px 12px;border-bottom:1px dashed var(--line)}
 .brand-mark{width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;
   background:linear-gradient(140deg,var(--teal),var(--teal-dark));color:#fff;font-family:"Noto Serif TC",serif;font-weight:900;font-size:22px}
 .brand h1{font-size:20px;margin:0;line-height:1.25}
 .brand p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
-.nav-label{font-size:12px;letter-spacing:.14em;color:var(--muted);margin:18px 10px 8px;font-weight:700}
+.nav-label{font-size:12px;letter-spacing:.14em;color:var(--muted);margin:12px 10px 6px;font-weight:700}
 .nav{display:flex;flex-direction:column;gap:3px;overflow-y:auto}
 .nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;cursor:pointer;
-  padding:10px 12px;border-radius:12px;font-size:15px;font-weight:500;color:var(--ink)}
+  padding:7px 12px;border-radius:12px;font-size:15px;font-weight:500;color:var(--ink)}
 .nav button .ic{width:20px;text-align:center;flex:0 0 20px}
 .nav button:hover{background:var(--teal-soft)}
 .nav button.active{background:var(--brown);color:#fff}
@@ -121,6 +121,7 @@ section.panel{scroll-margin-top:104px;background:var(--panel);border:1px solid v
 .tag{border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted);font-weight:700}
 .tool-link{margin-top:4px;display:block;text-align:center;border:1px solid var(--line);border-radius:999px;padding:10px;font-weight:800;text-decoration:none;color:var(--ink);background:var(--panel-solid)}
 .tool-link:hover{border-color:var(--teal);color:var(--teal-dark)}
+.tool-link.tutorial{background:var(--teal-soft);color:var(--teal-dark);border-color:transparent}
 .empty{display:none;text-align:center;padding:36px 16px;color:var(--muted)}
 .empty.show{display:block}
 /* syllabus */
@@ -134,6 +135,30 @@ section.panel{scroll-margin-top:104px;background:var(--panel);border:1px solid v
 .course-card ol{margin:8px 0 4px;padding-left:22px;font-size:14.5px}
 .course-card li{margin:5px 0}
 .outcome{margin-top:12px;font-size:13.5px;background:var(--teal-soft);border-radius:12px;padding:9px 12px}
+/* Canva / Gamma tutorials */
+.tutorial-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;align-items:start}
+.tutorial{scroll-margin-top:104px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.tutorial-head{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.tutorial-badge{width:52px;height:52px;flex:0 0 52px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px}
+.tutorial.canva .tutorial-badge{background:linear-gradient(140deg,#7d2ae8,#00c4cc)}
+.tutorial.gamma .tutorial-badge{background:linear-gradient(140deg,#4a3aff,#b24bf3)}
+.tutorial h3{margin:0;font-size:22px;line-height:1.3}
+.tutorial-head p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.tutorial .fit{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.steps{list-style:none;counter-reset:step;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.steps li{counter-increment:step;position:relative;padding-left:44px;font-size:14.5px;color:var(--muted)}
+.steps li::before{content:counter(step);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;background:var(--teal-soft);color:var(--teal-dark);font-weight:900;font-size:14px}
+.steps b{color:var(--ink)}
+.prompt-example{margin-top:8px;background:var(--panel-solid);border:1px dashed var(--teal);border-radius:12px;padding:12px 14px;color:var(--ink);font-size:14px}
+.tutorial .practice-box{margin-top:18px;background:var(--teal-soft);border-radius:14px;padding:14px 16px;font-size:14.5px}
+.tutorial .practice-box b{color:var(--teal-dark)}
+.tutorial .tip{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+.tutorial-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.tutorial-actions .tool-link{flex:1 1 180px;margin-top:0}
+.choose{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.choose div{flex:1 1 240px;border:1px dashed var(--line);border-radius:14px;padding:12px 16px;font-size:14.5px;color:var(--muted)}
+.choose b{color:var(--ink)}
 /* prompt builder + forms */
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .field{margin-bottom:14px}
@@ -165,7 +190,7 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:6px 10px 18
   .hero img{position:relative;height:230px;object-position:right 30%}
   .hero-copy{padding:24px 22px 28px;max-width:none}
   section.panel{scroll-margin-top:104px;padding:22px 18px}
-  .two-col,.teacher{grid-template-columns:1fr}
+  .two-col,.teacher,.tutorial-grid{grid-template-columns:1fr}
   .teacher img{aspect-ratio:16/10;object-position:60% 25%}
   .pill-btn{display:none}
 }
@@ -191,7 +216,7 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:6px 10px 18
       <span class="mini-brand">怡起學AI</span>
       <label class="search">
         <span aria-hidden="true">🔍</span>
-        <input id="searchInput" type="search" placeholder="搜尋工具、情境或關鍵字…（例如：Excel、簡報、資安）" aria-label="搜尋工具">
+        <input id="searchInput" type="search" placeholder="搜尋工具、情境或關鍵字…（例如：Canva、Gamma、Excel）" aria-label="搜尋工具">
       </label>
       <button class="pill-btn" id="favBtn" type="button">♥ 我的收藏 <span id="favCount">0</span></button>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="切換深色／淺色模式">🌙</button>
@@ -237,6 +262,63 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:6px 10px 18
         <button class="btn btn-primary" id="resetBtn" type="button">顯示新手推薦</button>
       </div>
       <p style="color:var(--muted);font-size:13.5px;margin:18px 0 0">小提醒：各工具的免費額度與功能會不定期調整，使用前請以官方網站最新公告為準；重要資料上傳前，先想想是否適合交給雲端服務。</p>
+    </section>
+
+    <!-- Canva / Gamma tutorials -->
+    <section class="panel" id="tutorials">
+      <div class="sec-head"><h2>🎨 Canva 與 Gamma 教學</h2><p>一個負責把畫面做漂亮，一個負責把內容變成簡報。跟著步驟，完成你的第一件作品。</p></div>
+      <div class="choose">
+        <div><b>做海報、圖卡、封面 → Canva</b><br>你已經知道要放什麼，想把版面、配色與文字層級做好。</div>
+        <div><b>把大綱快速變簡報 → Gamma</b><br>你有主題或筆記，想先得到一份有骨架、能報告的簡報初稿。</div>
+        <div><b>兩個一起用</b><br>先用 Gamma 產出簡報骨架，再用 Canva 做封面與宣傳圖卡，風格記得互相呼應。</div>
+      </div>
+      <div class="tutorial-grid">
+        <article class="tutorial canva" id="canva">
+          <div class="tutorial-head">
+            <div class="tutorial-badge" aria-hidden="true">Ca</div>
+            <div><h3>Canva 教學</h3><p>從範本開始，做出海報、圖卡與簡報封面</p></div>
+          </div>
+          <div class="fit"><span class="tag">新手友善</span><span class="tag">海報／圖卡</span><span class="tag">社群貼文</span><span class="tag">簡報封面</span></div>
+          <ol class="steps">
+            <li><b>先選用途與尺寸。</b>點「建立設計」，依最後要用的地方選簡報、Instagram 貼文、海報或 A4 文件；尺寸一開始選對，後面就不用重排。</li>
+            <li><b>挑範本，不要從空白開始。</b>用用途當關鍵字搜尋，例如「講座海報」「課程宣傳」，優先選文字層級清楚、留白足夠的版型。</li>
+            <li><b>先改文字，再換圖片。</b>依序改主標題、副標題與時間地點等重要資訊；自己的照片從「上傳」加入，拖到範本的圖片框上即可替換，也可從「元素」找圖示與素材。</li>
+            <li><b>調整排版。</b>拖曳時跟著對齊輔助線走，相關元素可群組、調整圖層順序。字體不超過兩種、主要顏色不超過三種，重要資訊要放大。</li>
+            <li><b>用 AI 當助手，不當作者。</b>可以請 AI 協助想標題、調整或生成素材，但日期、數字、名稱與圖片授權，最後都要自己核對。</li>
+            <li><b>分享與下載。</b>從「分享」下載：社群圖選 PNG、列印選 PDF；要共同編輯就複製分享連結並確認權限。下載後打開檔案，檢查裁切、模糊與錯字。</li>
+          </ol>
+          <div class="practice-box"><b>課堂練習：</b>做一張課程宣傳圖卡，只放五件事——一句話主標、時間地點、適合對象、一張圖、報名方式。完成後把畫面縮到手機大小，還讀得懂才算過關。</div>
+          <p class="tip">小提醒：先用免費範本與素材練習就夠了；標示 Pro 的素材要留意方案與授權，商用前先確認使用範圍。</p>
+          <div class="tutorial-actions">
+            <a class="tool-link tutorial" href="https://www.canva.com/zh_tw/" target="_blank" rel="noopener">開啟 Canva 官方網站 ↗</a>
+          </div>
+        </article>
+
+        <article class="tutorial gamma" id="gamma">
+          <div class="tutorial-head">
+            <div class="tutorial-badge" aria-hidden="true">Ga</div>
+            <div><h3>Gamma 教學</h3><p>把主題或大綱，快速變成一份簡報初稿</p></div>
+          </div>
+          <div class="fit"><span class="tag">新手友善</span><span class="tag">AI 簡報</span><span class="tag">課程講義</span><span class="tag">工作報告</span></div>
+          <ol class="steps">
+            <li><b>先決定目的、讀者與頁數。</b>這份簡報是教學、報告還是招生？給誰看？大約幾頁？先想清楚，AI 才不會自己亂猜。</li>
+            <li><b>選建立方式。</b>只有主題用 Generate 生成；已有大綱或筆記用 Paste 貼上；有現成檔案或網址用 Import 匯入。有自己的內容時，優先貼上或匯入，比較不偏離原意。</li>
+            <li><b>提示詞一次寫完整。</b>把對象、目的、主題、頁數、語言與每頁重點都交代清楚，例如：
+              <div class="prompt-example" id="gammaPromptExample">請製作一份 8 頁的繁體中文簡報，給剛接觸 AI 的上班族看，主題是「每天省下 1 小時的 AI 小技巧」。每頁只講一個重點，標題用結論句，語氣親切白話，最後一頁給一個今天就能開始的行動。</div>
+            </li>
+            <li><b>先改大綱，再生成。</b>檢查頁面順序、有沒有漏掉重點、每頁標題是否清楚，這一步修改最省力；確認後再選主題配色與字體。</li>
+            <li><b>逐頁修改，一次改一件事。</b>改文字、換圖片、把條列變表格，分開處理比較好控制。AI 補上的數字、案例與來源要逐一查證，不能直接當證據。</li>
+            <li><b>分享與匯出。</b>可用分享連結線上呈現，或匯出 PPTX／PDF。匯出後逐頁打開檢查：文字有沒有溢出、字體與圖片有沒有位移。</li>
+          </ol>
+          <div class="practice-box"><b>課堂練習：</b>把一份現成的課程大綱貼進 Gamma，生成 8 頁簡報；刪掉一頁不需要的、把一頁改成表格，最後匯出 PDF 並逐頁檢查。</div>
+          <p class="tip">小提醒：未公開或含個資的資料，先去識別化再貼上；免費額度與方案會調整，使用前以 Gamma 官方公告為準。</p>
+          <div class="tutorial-actions">
+            <button class="tool-link tutorial" id="copyGammaPrompt" type="button">複製範例提示詞</button>
+            <a class="tool-link" href="https://gamma.app" target="_blank" rel="noopener">開啟 Gamma 官方網站 ↗</a>
+          </div>
+          <p class="copied" id="copyGammaPromptDone" hidden>已複製，貼到 Gamma 試試看 ✓</p>
+        </article>
+      </div>
     </section>
 
     <!-- Prompt practice -->
@@ -450,6 +532,8 @@ function renderTools(){
       +'<p>'+esc(t.desc)+'</p>'
       +'<div class="practice"><b>課堂實作：</b>'+esc(t.practice)+'</div>'
       +'<div class="tool-meta"><span class="tag">'+esc(t.level)+'</span>'+(t.featured?'<span class="tag">⭐ 新手推薦</span>':"")+'</div>'
+      +(t.name==="Canva"?'<a class="tool-link tutorial" href="#canva">看 Canva 教學 ↓</a>':"")
+      +(t.name==="Gamma"?'<a class="tool-link tutorial" href="#gamma">看 Gamma 教學 ↓</a>':"")
       +'<a class="tool-link" href="'+t.url+'" target="_blank" rel="noopener">開啟官方網站 ↗</a></article>';
   }).join("");
   grid.querySelectorAll("[data-fav]").forEach(function(b){
@@ -474,6 +558,9 @@ document.getElementById("sideNav").innerHTML =
   NAV.map(function(n){var c=n[0];
     return '<button type="button" data-nav="'+c+'"><span class="ic" aria-hidden="true">'+CATS[c].icon+'</span>'+CATS[c].label
       +(c==="fav"?'<span class="count" id="sideFavCount">0</span>':"")+'</button>';}).join("")
+  + '<p class="nav-label">工具教學</p>'
+  + '<button type="button" data-jump="canva"><span class="ic" aria-hidden="true">🎨</span>Canva 教學</button>'
+  + '<button type="button" data-jump="gamma"><span class="ic" aria-hidden="true">🖥️</span>Gamma 教學</button>'
   + '<p class="nav-label">課程與老師</p>'
   + '<button type="button" data-jump="practice"><span class="ic" aria-hidden="true">✍️</span>提示詞實作</button>'
   + '<button type="button" data-jump="courses"><span class="ic" aria-hidden="true">📚</span>課程大綱</button>'
@@ -482,6 +569,8 @@ document.getElementById("sideNav").innerHTML =
 document.getElementById("mobileNav").innerHTML =
   NAV.map(function(n){var c=n[0];
     return '<button type="button" data-nav="'+c+'">'+CATS[c].icon+" "+CATS[c].label+'</button>';}).join("")
+  + '<button type="button" data-jump="canva">🎨 Canva 教學</button>'
+  + '<button type="button" data-jump="gamma">🖥️ Gamma 教學</button>'
   + '<button type="button" data-jump="courses">📚 課程大綱</button>'
   + '<button type="button" data-jump="contact">💌 邀課聯絡</button>';
 document.querySelectorAll("[data-nav]").forEach(function(b){
@@ -568,6 +657,10 @@ function copyText(text,doneEl){
 }
 document.getElementById("copyPrompt").addEventListener("click",function(){
   copyText(buildPrompt(),document.getElementById("copyPromptDone"));
+});
+document.getElementById("copyGammaPrompt").addEventListener("click",function(){
+  copyText(document.getElementById("gammaPromptExample").textContent.trim(),
+    document.getElementById("copyGammaPromptDone"));
 });
 document.getElementById("copyInquiry").addEventListener("click",function(){
   copyText(buildInquiry(),document.getElementById("copyInquiryDone"));
